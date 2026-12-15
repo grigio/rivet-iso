@@ -1,0 +1,48 @@
+# Maintainer: g
+#
+# Softcore is the compositor of the Rivet desktop. It has no package in Rivet's
+# signed Arch repository yet (it is released as a plain tarball, not an
+# AppImage), so we turn the official release tarball into a normal pacman
+# package and put it in our local repository.
+#
+# The session entry, systemd target and portal files are the ones upstream's
+# `softcore install --system` writes. We ship them as static files instead of
+# running the installer: it executes the binary, which needs a full desktop
+# stack on the build host (a minimal CI container has none of it).
+pkgname=softcore
+pkgver=0.2.3
+pkgrel=1
+pkgdesc='The scrolling-tiling Wayland compositor for the Rivet desktop'
+arch=(x86_64)
+url='https://rivetsoft.org/softcore/'
+license=(MIT Apache-2.0)
+depends=(
+  gcc-libs glibc hicolor-icon-theme
+  pipewire mesa seatd libinput libxkbcommon systemd-libs glib2
+)
+optdepends=('xorg-xwayland: run X11 applications')
+options=(!strip)
+source=("https://github.com/rivetsoft/apps/releases/download/softcore-v${pkgver}/${pkgname}-${pkgver}-x86_64-linux.tar.gz")
+sha256sums=('88e0238c4f2e1eb9bbd0fb70afbbdd0e13adfe5cbfde9cb50c47f5d7f64b666d')
+
+package() {
+  cd "$srcdir/${pkgname}-${pkgver}-x86_64-linux"
+
+  install -Dm755 softcore "$pkgdir/usr/local/bin/softcore"
+  install -Dm755 "$startdir/files/softcore-session" \
+    "$pkgdir/usr/local/bin/softcore-session"
+  install -Dm644 "$startdir/files/softcore.desktop" \
+    "$pkgdir/usr/share/wayland-sessions/softcore.desktop"
+  install -Dm644 "$startdir/files/softcore-session.target" \
+    "$pkgdir/usr/lib/systemd/user/softcore-session.target"
+  install -Dm644 "$startdir/files/softcore.portal" \
+    "$pkgdir/usr/share/xdg-desktop-portal/portals/softcore.portal"
+  install -Dm644 "$startdir/files/softcore-portals.conf" \
+    "$pkgdir/usr/share/xdg-desktop-portal/softcore-portals.conf"
+
+  install -Dm644 README.md   "$pkgdir/usr/share/doc/$pkgname/README.md"
+  install -Dm644 docs/manual.md "$pkgdir/usr/share/doc/$pkgname/manual.md"
+  install -Dm644 CHANGELOG.md "$pkgdir/usr/share/doc/$pkgname/CHANGELOG.md"
+  install -Dm644 LICENSE-MIT  "$pkgdir/usr/share/licenses/$pkgname/LICENSE-MIT"
+  install -Dm644 LICENSE-APACHE "$pkgdir/usr/share/licenses/$pkgname/LICENSE-APACHE"
+}

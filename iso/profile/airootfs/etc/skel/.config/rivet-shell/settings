@@ -1,0 +1,4 @@
+# Rivet Shell settings for the live session.
+wallpaper=/usr/share/backgrounds/rivet-wallpaper.png
+wallpaper_dir=/usr/share/backgrounds
+color_mode=dark

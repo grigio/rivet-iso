@@ -1,0 +1,10 @@
+NAME="Rivet"
+PRETTY_NAME="Rivet Live (CachyOS)"
+ID=cachyos
+ID_LIKE=arch
+BUILD_ID=rolling
+ANSI_COLOR="38;2;213;63;140"
+HOME_URL="https://rivetsoft.org/"
+DOCUMENTATION_URL="https://rivetsoft.org/docs/"
+SUPPORT_URL="https://github.com/rivetsoft/apps/issues"
+BUG_REPORT_URL="https://github.com/rivetsoft/apps/issues"

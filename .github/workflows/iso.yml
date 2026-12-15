@@ -1,0 +1,82 @@
+name: Live ISO
+
+# Builds the CachyOS/Rivet live ISO and attaches it to the release.
+# Triggers on every v* tag; workflow_dispatch rebuilds/attaches to an existing
+# tag (e.g. to publish the first ISO for v0.1.0).
+#
+# The build is the same `iso/build.sh` used locally: Rivet apps come from the
+# signed [rivet] repository, Softcore and Rivet Greeter are built from their
+# official release tarballs into a local repo, and mkarchiso runs via sudo.
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag to build, e.g. v0.1.0'
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: iso-${{ github.event.inputs.tag || github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  iso:
+    name: ${{ github.event.inputs.tag || github.ref_name }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    container:
+      image: cachyos/cachyos:latest
+      options: --privileged
+    steps:
+      - name: Bootstrap build tools
+        run: |
+          pacman -Syu --noconfirm --needed --disable-download-timeout \
+            git github-cli sudo base-devel archiso mkinitcpio-archiso \
+            squashfs-tools limine dosfstools mtools libisoburn curl
+
+      - name: Checkout
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+
+      - name: Verify release tag matches VERSION
+        env:
+          TAG: ${{ github.event.inputs.tag || github.ref_name }}
+        run: |
+          set -euo pipefail
+          version="$(tr -d '[:space:]' < VERSION)"
+          [[ "$TAG" == "v$version" ]] || {
+            echo "tag $TAG does not match VERSION $version" >&2
+            exit 1
+          }
+
+      - name: Prepare unprivileged builder (makepkg refuses root)
+        run: |
+          useradd -m builder 2>/dev/null || true
+          echo 'builder ALL=(ALL) NOPASSWD: ALL' > /etc/sudoers.d/builder
+          chmod 0440 /etc/sudoers.d/builder
+          chown -R builder:builder "$GITHUB_WORKSPACE"
+
+      - name: Build ISO
+        run: |
+          set -euo pipefail
+          su builder -s /bin/bash -c "cd '$GITHUB_WORKSPACE/iso' && ./build.sh"
+
+      - name: Attach ISO to release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ github.event.inputs.tag || github.ref_name }}
+        run: |
+          set -euo pipefail
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+            gh release create "$TAG" --generate-notes --title "$TAG"
+          fi
+          gh release upload "$TAG" "$GITHUB_WORKSPACE"/iso/out/*.iso --clobber
+          gh release view "$TAG" --json assets --jq '.assets[].name'

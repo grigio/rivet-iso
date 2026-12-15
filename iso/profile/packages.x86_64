@@ -1,0 +1,53 @@
+# --- bootstrap -------------------------------------------------------------
+base
+
+# --- CachyOS kernel and live initramfs -------------------------------------
+linux-cachyos
+intel-ucode
+amd-ucode
+linux-firmware
+mkinitcpio
+mkinitcpio-archiso
+archlinux-keyring
+cachyos-keyring
+limine
+
+# --- Rivet desktop from Rivet's signed [rivet] repository ------------------
+# Minimal but complete: the desktop shell, and the everyday apps. Rivet
+# Manager is deliberately NOT included — keep the image simple.
+rivet-shell
+rivet-files
+rivet-edit
+rivet-terminal
+rivet-snip
+rivet-reader
+rivet-notes
+rivet-calendar
+
+# --- softcore + greeter: built by build.sh into the local repo -------------
+# They have no Arch package upstream, so we package the official release
+# tarballs (plain .tar.gz — no AppImage, no Flatpak).
+softcore
+rivet-greeter
+
+# --- login -----------------------------------------------------------------
+greetd
+
+# --- session services ------------------------------------------------------
+dbus
+pipewire
+wireplumber
+xdg-desktop-portal
+polkit
+networkmanager
+wpa_supplicant
+
+# --- small userspace that makes the live session usable --------------------
+sudo
+htop
+ttf-dejavu
+grim
+slurp
+wl-clipboard
+zram-generator
+qemu-guest-agent

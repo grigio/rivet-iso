@@ -1,0 +1,19 @@
+# Build outputs
+iso/out/
+iso/local-repo/
+iso/test-results/
+iso/run/
+*.iso
+*.pkg.tar.zst
+*.db.tar.gz
+*.files.tar.gz
+
+# makepkg scratch and downloaded sources
+packages/*/src/
+packages/*/pkg/
+packages/*/*.tar.gz
+
+# Python / editor
+__pycache__/
+*.pyc
+.DS_Store

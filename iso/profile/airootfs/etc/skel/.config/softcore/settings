@@ -1,0 +1,14 @@
+# Softcore settings for the live session.
+# Start Rivet Shell: the panel, dock, launcher and wallpaper.
+spawn=rivet-shell
+
+# A little breathing room between windows, in Rivet's pink accent.
+gaps=8
+border=3
+border_active=#d53f8c
+
+# No GPU in a live VM: skip the expensive effects so the desktop stays crisp
+# and responsive on software rendering (and on modest real hardware).
+animations=false
+blur=false
+shadows=false
