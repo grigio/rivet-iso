@@ -4,9 +4,9 @@ name: Live ISO
 # Triggers on every v* tag; workflow_dispatch rebuilds/attaches to an existing
 # tag (e.g. to publish the first ISO for v0.1.0).
 #
-# The build is the same `iso/build.sh` used locally: Rivet apps come from the
-# signed [rivet] repository, Softcore and Rivet Greeter are built from their
-# official release tarballs into a local repo, and mkarchiso runs via sudo.
+# The build is the same `iso/build.sh` used locally: Rivet apps, Softcore and
+# Rivet Greeter come from the signed [rivet] repository, and mkarchiso runs via
+# sudo.
 
 on:
   push:
@@ -56,7 +56,7 @@ jobs:
             exit 1
           }
 
-      - name: Prepare unprivileged builder (makepkg refuses root)
+      - name: Prepare unprivileged builder
         run: |
           useradd -m builder 2>/dev/null || true
           echo 'builder ALL=(ALL) NOPASSWD: ALL' > /etc/sudoers.d/builder

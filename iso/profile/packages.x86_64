@@ -13,7 +13,8 @@ cachyos-keyring
 limine
 
 # --- Rivet desktop from Rivet's signed [rivet] repository ------------------
-# Minimal but complete: the desktop shell, and the everyday apps. Rivet
+# Minimal but complete: the compositor, the desktop shell, the login screen
+# and the everyday apps. Rivet
 # Manager is deliberately NOT included — keep the image simple.
 rivet-shell
 rivet-files
@@ -23,10 +24,6 @@ rivet-snip
 rivet-reader
 rivet-notes
 rivet-calendar
-
-# --- softcore + greeter: built by build.sh into the local repo -------------
-# They have no Arch package upstream, so we package the official release
-# tarballs (plain .tar.gz — no AppImage, no Flatpak).
 softcore
 rivet-greeter
 

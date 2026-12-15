@@ -18,7 +18,8 @@ AppImages and no Flatpaks, and Rivet Manager is not installed.
   Its settings start **Rivet Shell** (`spawn=rivet-shell`): panel, dock,
   launcher, wallpaper and quick settings.
 - Essential Rivet applications from the signed `[rivet]` repository:
-  **Files, Edit, Terminal, Snip, Reader, Notes, Calendar**.
+  **Files, Edit, Terminal, Snip, Reader, Notes, Calendar**, with Softcore and
+  Rivet Greeter from the same repository.
 - **Rivet Greeter** as the login screen after logout, shown in Softcore's
   `--greeter` mode. Its look is seeded from the bundled wallpaper.
 - greetd autologin (`initial_session` → Softcore); `liveuser` has passwordless
@@ -29,27 +30,14 @@ AppImages and no Flatpaks, and Rivet Manager is not installed.
 - No Calamares installer, no Rivet Manager, no other desktop. Docs, man pages
   and translations are excluded with `NoExtract` to keep the image small.
 
-## Why two packages are built locally
-
-`softcore` and `rivet-greeter` are not in Rivet's Arch repository: upstream
-ships them as plain release tarballs (Softcore has no Arch package yet; Rivet
-Greeter is installed for everyone by its own `install.sh`, because greetd's
-user cannot read anyone's `~/.local/bin`). `packages/` turns those official
-tarballs into ordinary pacman packages with checksum-verified sources;
-`iso/build.sh` puts them in `iso/local-repo/` as the `[rivet-local]` repo.
-Nothing is downloaded as an AppImage or Flatpak.
-
 ## Build
 
 ```sh
-# host needs: archiso mkinitcpio-archiso squashfs-tools limine makepkg curl
+# host needs: archiso mkinitcpio-archiso squashfs-tools limine curl
 ./build.sh
 ```
 
-Outputs:
-
-- `iso/out/rivet-cachyos-<version>-x86_64.iso`
-- `iso/local-repo/` — the two locally built packages
+Output: `iso/out/rivet-cachyos-<version>-x86_64.iso`
 
 The build does not install anything on the host: it uses a private pacman
 keyring in `/tmp/opencode/rivet-iso-work` and runs only `mkarchiso` via sudo.
