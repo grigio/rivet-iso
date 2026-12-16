@@ -25,9 +25,10 @@ if [[ -f /usr/share/dbus-1/services/org.freedesktop.impl.portal.desktop.gtk.serv
     >/usr/share/dbus-1/services/org.freedesktop.impl.portal.desktop.gtk.service
 fi
 
-# Rivet Greeter needs a shared folder (greetd runs it as its own user, which
-# cannot read anyone's home). Create it, then leave liveuser's wallpaper and
-# look there so the greeter has something to show after logout.
+# Rivet Greeter's package makes its shared folder (greetd runs it as its own
+# user, which cannot read anyone's home); --setup checks it. Then leave
+# liveuser's wallpaper and look there so the greeter has something to show
+# after logout.
 if command -v rivet-greeter >/dev/null 2>&1; then
   rivet-greeter --setup >/dev/null 2>&1 || true
   if id liveuser >/dev/null 2>&1; then
