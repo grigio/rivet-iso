@@ -49,18 +49,28 @@ their versions.
 
 ## Download
 
-Download the `.iso` file from the [latest release](https://github.com/rivetsoft/rivet-mixtape/releases/latest).
+<!-- latest-iso -->
+Download [rivet-mixtape-2026.12.17-x86_64.iso](https://github.com/rivetsoft/rivet-mixtape/releases/download/v0.1.4/rivet-mixtape-2026.12.17-x86_64.iso) from the
+[latest release](https://github.com/rivetsoft/rivet-mixtape/releases/latest), or in a terminal:
+
+```sh
+curl -LO https://github.com/rivetsoft/rivet-mixtape/releases/download/v0.1.4/rivet-mixtape-2026.12.17-x86_64.iso
+```
+<!-- /latest-iso -->
+
 It's about 1.2 GB and needs an x86_64 processor with AVX2, because CachyOS builds its packages
 for x86-64-v3. GitHub shows each file's SHA-256 checksum on the release; compare yours with
-`sha256sum rivet-mixtape-*-x86_64.iso`.
+<!-- latest-iso -->`sha256sum rivet-mixtape-2026.12.17-x86_64.iso`<!-- /latest-iso -->.
 
 ## Try it in a virtual machine
 
-With QEMU, with the ISO's file name in place of `FILE`:
+With QEMU, in the folder you downloaded it to:
 
+<!-- latest-iso -->
 ```sh
-qemu-system-x86_64 -enable-kvm -cpu host -smp 2 -m 4G -cdrom FILE -vga std -display gtk -usb -device usb-tablet
+qemu-system-x86_64 -enable-kvm -cpu host -smp 2 -m 4G -cdrom rivet-mixtape-2026.12.17-x86_64.iso -vga std -display gtk -usb -device usb-tablet
 ```
+<!-- /latest-iso -->
 
 In GNOME Boxes, click **+**, choose to make a box from a file, pick the ISO, and give it 4 GB
 of memory on the review page.
@@ -68,11 +78,13 @@ of memory on the review page.
 ## Write it to a USB stick
 
 Writing the ISO replaces everything on the stick. Find the stick's name with `lsblk` (the disk,
-such as `/dev/sdb`, not a partition), then:
+such as `/dev/sdb`, not a partition), and put it in place of `/dev/sdX`:
 
+<!-- latest-iso -->
 ```sh
-sudo dd if=FILE of=/dev/sdX bs=4M status=progress oflag=sync
+sudo dd if=rivet-mixtape-2026.12.17-x86_64.iso of=/dev/sdX bs=4M status=progress oflag=sync
 ```
+<!-- /latest-iso -->
 
 Restart and choose the stick in the computer's boot menu. The ISO's boot loader isn't signed
 for Secure Boot, so turn Secure Boot off first. The steps are also on
@@ -102,7 +114,8 @@ Once a day, a workflow reads the versions of the Rivet packages the ISO installs
 `[rivet]` repository. When one has changed since the last release, it bumps the patch number in
 `VERSION`, tags the release with the versions in its notes, and builds the ISO for it. A new
 ISO is out within a day of a Rivet package changing. Any other release is a tag that matches
-`VERSION`, which builds the same way.
+`VERSION`, which builds the same way. Once the ISO is on the latest release, the workflow
+points this README's commands at its file name.
 
 ## Where it's going
 
