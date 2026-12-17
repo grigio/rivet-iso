@@ -1,6 +1,6 @@
-name: Live ISO
+name: ISO
 
-# Builds the CachyOS/Rivet live ISO and attaches it to the release.
+# Builds Rivet Mixtape, the CachyOS-based live ISO, and attaches it to the release.
 # Triggers on every v* tag; workflow_dispatch rebuilds/attaches to an existing
 # tag (e.g. to publish the first ISO for v0.1.0).
 #

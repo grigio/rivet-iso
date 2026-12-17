@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify the Rivet live ISO through QEMU's guest agent and take a screenshot."""
+"""Verify Rivet Mixtape through QEMU's guest agent and take a screenshot."""
 import base64
 import json
 import os

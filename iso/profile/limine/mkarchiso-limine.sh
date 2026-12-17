@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # shellcheck disable=SC2154
-# Custom mkarchiso boot modes for the Rivet live ISO.
+# Custom mkarchiso boot modes for Rivet Mixtape.
 #
 # archiso has no native Limine mode, so profiledef.sh sources this file and
 # mkarchiso picks the functions up by name (just like its own

@@ -13,31 +13,21 @@ cachyos-keyring
 limine
 
 # --- Rivet desktop from Rivet's signed [rivet] repository ------------------
-# Minimal but complete: the compositor, the desktop shell, the login screen
-# and the everyday apps. Rivet
-# Manager is deliberately NOT included — keep the image simple.
-rivet-shell
-rivet-files
-rivet-edit
-rivet-terminal
-rivet-snip
-rivet-reader
-rivet-notes
-rivet-calendar
-softcore
-rivet-greeter
+# rivet-desktop brings Softcore, Rivet Shell, Rivet Greeter with greetd, every
+# released app but Rivet Manager (pacman updates them instead), the wallpapers,
+# Rivet's keyring, the Noto fonts and the desktop portals, and makes the apps
+# the defaults. The ISO's own greetd settings are in airootfs/etc/greetd.
+rivet-desktop
 
-# --- login -----------------------------------------------------------------
-greetd
-
-# --- session services ------------------------------------------------------
+# --- session services (rivet-desktop's optional dependencies the ISO needs) -
 dbus
 pipewire
 wireplumber
-xdg-desktop-portal
 polkit
 networkmanager
 wpa_supplicant
+# the desktop's colors, made again from each wallpaper you pick
+matugen
 
 # --- small userspace that makes the live session usable --------------------
 sudo

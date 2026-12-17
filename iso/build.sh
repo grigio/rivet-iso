@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Build a minimal CachyOS-based live ISO that boots straight into the Rivet
+# Build Rivet Mixtape, a minimal CachyOS-based live ISO that boots straight into the Rivet
 # desktop: Softcore + Rivet Shell + the essential Rivet applications.
 #
 # Everything Rivet, Softcore and Rivet Greeter included, comes from Rivet's
@@ -13,7 +13,7 @@ set -euo pipefail
 ISO_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 SOURCE_PROFILE="$ISO_DIR/profile"
 OUT_DIR="${ISO_OUT_DIR:-$ISO_DIR/out}"
-WORK_DIR="${ISO_WORK_DIR:-/tmp/opencode/rivet-iso-work}"
+WORK_DIR="${ISO_WORK_DIR:-/tmp/opencode/rivet-mixtape-work}"
 # Work on a copy: generated pacman.conf / mirrorlists never touch the source.
 PROFILE="$WORK_DIR/profile"
 
@@ -46,16 +46,16 @@ if grep -rqI -e '@OS_NAME@' -e '@OS_BASE@' -e '@OS_HOSTNAME@' "$PROFILE"; then
 fi
 
 # ---------------------------------------------------------------------------
-# 1. Fetch the Rivet signing key. A copy goes into the live image; another
-#    copy is imported into a private keyring used only while building, so the
-#    host's keyring is never modified.
+# 1. Fetch the Rivet signing key and import it into a private keyring used
+#    only while building, so the host's keyring is never modified. The live
+#    image gets the key from the rivet-keyring package.
 # ---------------------------------------------------------------------------
 log "Fetching Rivet's signing key"
-curl -fsSL -o "$PROFILE/airootfs/root/rivet.asc" "$RIVET_KEY_URL"
+curl -fsSL -o "$WORK_DIR/rivet.asc" "$RIVET_KEY_URL"
 "${SUDO[@]}" mkdir -p "$WORK_DIR/gnupg"
 "${SUDO[@]}" pacman-key --gpgdir "$WORK_DIR/gnupg" --init >/dev/null
 "${SUDO[@]}" pacman-key --gpgdir "$WORK_DIR/gnupg" --populate archlinux cachyos >/dev/null
-"${SUDO[@]}" pacman-key --gpgdir "$WORK_DIR/gnupg" --add "$PROFILE/airootfs/root/rivet.asc" >/dev/null
+"${SUDO[@]}" pacman-key --gpgdir "$WORK_DIR/gnupg" --add "$WORK_DIR/rivet.asc" >/dev/null
 "${SUDO[@]}" pacman-key --gpgdir "$WORK_DIR/gnupg" --lsign-key "$RIVET_FINGERPRINT" >/dev/null
 
 # ---------------------------------------------------------------------------
