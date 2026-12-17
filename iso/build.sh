@@ -36,6 +36,15 @@ mkdir -p "$WORK_DIR"
 cp -a "$SOURCE_PROFILE" "$PROFILE"
 rm -f "$OUT_DIR"/*.iso
 
+# The system's name, from brand.env, in every text file of the profile that names it.
+# shellcheck source=profile/brand.env
+. "$PROFILE/brand.env"
+grep -rlIZ -e '@OS_NAME@' -e '@OS_BASE@' -e '@OS_HOSTNAME@' "$PROFILE" |
+  xargs -0 -r sed -i -e "s|@OS_NAME@|$OS_NAME|g" -e "s|@OS_BASE@|$OS_BASE|g" -e "s|@OS_HOSTNAME@|$OS_HOSTNAME|g"
+if grep -rqI -e '@OS_NAME@' -e '@OS_BASE@' -e '@OS_HOSTNAME@' "$PROFILE"; then
+  echo "build.sh: brand.env left a name unfilled" >&2; exit 1
+fi
+
 # ---------------------------------------------------------------------------
 # 1. Fetch the Rivet signing key. A copy goes into the live image; another
 #    copy is imported into a private keyring used only while building, so the

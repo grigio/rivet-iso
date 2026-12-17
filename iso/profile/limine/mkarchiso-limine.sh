@@ -52,6 +52,7 @@ _make_bootmode_bios.limine() {
     install -m 0644 -- "${data}/limine-bios-cd.bin" "${isofs_dir}/boot/limine/"
     install -m 0644 -- "${data}/limine-bios.sys" "${isofs_dir}/boot/limine/"
     install -m 0644 -- "${data}/limine-uefi-cd.bin" "${isofs_dir}/boot/limine/"
+    install -m 0644 -- "${profile}/limine/boot.png" "${isofs_dir}/boot/limine/"
     _limine_render_conf "${isofs_dir}/boot/limine/limine.conf"
     _limine_msg "Done! Limine set up for BIOS booting."
 }
@@ -64,6 +65,8 @@ _make_bootmode_uefi.limine() {
         install -d -m 0755 -- "${isofs_dir}/boot/limine"
         install -m 0644 -- "${data}/limine-uefi-cd.bin" "${isofs_dir}/boot/limine/"
     }
+    # The menu's picture, which limine.conf finds on the ISO volume by its label.
+    install -m 0644 -- "${profile}/limine/boot.png" "${isofs_dir}/boot/limine/"
     # Standard EFI fallback path: also boots after file-system transposition
     # (copying the ISO's contents onto a FAT USB stick).
     install -d -m 0755 -- "${isofs_dir}/EFI/BOOT"
