@@ -27,7 +27,9 @@ app but Rivet Manager, all through the `rivet-desktop` package. Rivet Greeter is
 - Session behaviour lives in the airootfs overlay (greetd config, Softcore
   settings, skel files), not in post-install scripts.
 - `.github/workflows/iso.yml` builds the ISO on `v*` tags and attaches it to
-  the release as `rivet-mixtape-<date>-x86_64.iso` (`iso_name` in `profiledef.sh`); the tag must match `VERSION`.
+  the release as `rivet-mixtape-<date>-x86_64.iso` (`iso_name` in `profiledef.sh`); the tag must match `VERSION`. When the tag is
+  the latest release, it then rewrites README.md's `<!-- latest-iso -->` blocks with the
+  ISO's file name and tag (`.github/scripts/readme-iso.py`) and pushes that to main.
 - `.github/workflows/new-rivet-packages.yml` runs daily: when the `[rivet]`
   packages the profile installs change (`rivet-desktop` and every `[rivet]`
   package it depends on), it bumps `VERSION`'s patch number,

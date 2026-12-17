@@ -7,6 +7,11 @@ name: ISO
 # The build is the same `iso/build.sh` used locally: Rivet apps, Softcore and
 # Rivet Greeter come from the signed [rivet] repository, and mkarchiso runs via
 # sudo.
+#
+# When the tag is the latest release, the readme job then points README.md's
+# <!-- latest-iso --> blocks at the new ISO and pushes that to main. Pushes
+# made with GITHUB_TOKEN start no workflow, and neither release workflow runs
+# on a push to main, so this can't loop.
 
 on:
   push:
@@ -30,6 +35,8 @@ jobs:
     name: ${{ github.event.inputs.tag || github.ref_name }}
     runs-on: ubuntu-latest
     timeout-minutes: 60
+    outputs:
+      iso: ${{ steps.attach.outputs.iso }}
     container:
       image: cachyos/cachyos:latest
       options: --privileged
@@ -69,6 +76,7 @@ jobs:
           su builder -s /bin/bash -c "cd '$GITHUB_WORKSPACE/iso' && ./build.sh"
 
       - name: Attach ISO to release
+        id: attach
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           TAG: ${{ github.event.inputs.tag || github.ref_name }}
@@ -80,3 +88,47 @@ jobs:
           fi
           gh release upload "$TAG" "$GITHUB_WORKSPACE"/iso/out/*.iso --clobber
           gh release view "$TAG" --json assets --jq '.assets[].name'
+          isos=("$GITHUB_WORKSPACE"/iso/out/*.iso)
+          [[ ${#isos[@]} -eq 1 ]] || { echo "expected one ISO, found ${#isos[@]}" >&2; exit 1; }
+          echo "iso=$(basename "${isos[0]}")" >>"$GITHUB_OUTPUT"
+
+  readme:
+    name: Point the README at the ISO
+    needs: iso
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      TAG: ${{ github.event.inputs.tag || github.ref_name }}
+      ISO: ${{ needs.iso.outputs.iso }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+        with:
+          ref: main
+
+      - name: Rewrite and push README.md
+        run: |
+          set -euo pipefail
+          latest="$(gh release view --json tagName --jq .tagName)"
+          if [[ "$latest" != "$TAG" ]]; then
+            echo "$TAG isn't the latest release ($latest); README stays as it is."
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git reset --hard origin/main
+            python3 -I .github/scripts/readme-iso.py README.md "$ISO" "$TAG"
+            if git diff --quiet -- README.md; then
+              exit 0
+            fi
+            git commit -m "README: point at $ISO" -- README.md
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            sleep $((attempt * 10))
+          done
+          echo "main kept moving; README not updated" >&2
+          exit 1
