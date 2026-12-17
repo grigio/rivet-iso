@@ -19,6 +19,10 @@ apps. Rivet Greeter is the login screen after logout; greetd autologins
   settings, skel files), not in post-install scripts.
 - `.github/workflows/iso.yml` builds the ISO on `v*` tags and attaches it to
   the release; the tag must match `VERSION`.
+- `.github/workflows/new-rivet-packages.yml` runs daily: when the `[rivet]`
+  packages the profile installs change, it bumps `VERSION`'s patch number,
+  tags it, makes the release with the versions in its notes and
+  `rivet-packages.txt`, and starts `iso.yml` for the tag.
 
 ## Commands
 
