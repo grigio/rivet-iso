@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Install Rivet Mixtape
+Comment=Install CachyOS with the Rivet desktop on this computer
+Exec=/usr/local/bin/rivet-mixtape-install
+Icon=rivet-mixtape-install
+Terminal=false
+Categories=System;
+Keywords=installer;Calamares;CachyOS;

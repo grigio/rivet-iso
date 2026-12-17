@@ -70,7 +70,9 @@ filter_pacman_conf() {
     -e '/^ILoveCandy$/d' \
     -e '/^Color$/d' \
     -e '/^VerbosePkgLists$/d' \
-    "$1"
+    "$1" |
+    # A [rivet] the build machine already has: the one below takes its place.
+    awk '/^\[/ { skip = ($1 == "[rivet]") } !skip'
 }
 
 # No docs/manuals/translations in the live image (saves a lot of installed
@@ -119,6 +121,19 @@ cat >>"$PROFILE/airootfs/etc/pacman.conf" <<EOF
 SigLevel = Required DatabaseRequired
 Server = $RIVET_REPO_URL
 EOF
+
+# The installed system's pacman.conf (CachyOS's Calamares copies /etc/pacman-more.conf
+# there): CachyOS's repositories as the profile has them, and Rivet's.
+cat >>"$PROFILE/airootfs/etc/pacman-more.conf" <<EOF
+
+# Rivet's signed repository: the Rivet desktop, updated with the rest of the system.
+[rivet]
+SigLevel = Required DatabaseRequired
+Server = $RIVET_REPO_URL
+EOF
+
+# The installer's slide: the live session, as the README shows it.
+cp "$ISO_DIR/../docs/live-session.jpg" "$PROFILE/airootfs/usr/share/calamares/branding/rivet-mixtape/"
 
 # ---------------------------------------------------------------------------
 # 3. Build the ISO.

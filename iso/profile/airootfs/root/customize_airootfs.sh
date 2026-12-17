@@ -40,4 +40,65 @@ if command -v rivet-greeter >/dev/null 2>&1; then
   fi
 fi
 
+# CachyOS's Calamares is built against one kpmcore, and Arch's can move on before CachyOS
+# builds it again (December 2026: cachyos-calamares 3.4.2-10 wants libkpmcore.so.13, and
+# kpmcore 26.12 has .14), which stops the installer before its window opens. Then take the
+# kpmcore it was built for from the Arch Linux Archive. Once CachyOS rebuilds, this does
+# nothing; the build stops if the installer still can't load.
+if ldd /usr/bin/calamares | grep -q 'libkpmcore\.so\.13 => not found'; then
+  pacman -U --noconfirm https://archive.archlinux.org/packages/k/kpmcore/kpmcore-26.08.3-1-x86_64.pkg.tar.zst
+fi
+if ldd /usr/bin/calamares /usr/lib/calamares/modules/*/*.so | grep 'not found'; then
+  echo "customize_airootfs.sh: the installer is missing libraries" >&2
+  exit 1
+fi
+
+# The installer: CachyOS's Calamares with CachyOS's online install, which pacstraps a fresh
+# CachyOS from its repositories, made into Rivet Mixtape's settings. The desktop page goes
+# (the Rivet desktop is the desktop), Rivet's two steps go in after pacstrap and after
+# CachyOS's login screen steps, and the window takes Rivet Mixtape's look. Every other page
+# and step stays CachyOS's, so a change on their side carries over with the next ISO, and
+# the build stops if the lines it changes have moved.
+python3 - <<'PY'
+import sys
+
+path = "/usr/share/calamares/settings_online.conf"
+settings = open(path).read()
+
+def change(old, new):
+    global settings
+    if settings.count(old) != 1:
+        sys.exit(f"customize_airootfs.sh: {path} no longer has {old!r} once")
+    settings = settings.replace(old, new)
+
+change("\ninstances:\n", """
+instances:
+
+- id:       rivet_packages
+  module:   shellprocess
+  config:   shellprocess_rivet_packages.conf
+
+- id:       rivet_greeter
+  module:   shellprocess
+  config:   shellprocess_rivet_greeter.conf
+""")
+change("  - packagechooser@desktop\n", "")
+change("  - pacstrap\n", "  - pacstrap\n  - shellprocess@rivet_packages\n")
+change("  - shellprocess@greetd\n", "  - shellprocess@greetd\n  - shellprocess@rivet_greeter\n")
+change("\nbranding: cachyos\n", "\nbranding: rivet-mixtape\n")
+
+with open("/etc/calamares/settings.conf", "w") as out:
+    out.write("# Made by customize_airootfs.sh from " + path + ".\n" + settings)
+
+# CachyOS's keyring step has Calamares's default 30 seconds, and its pacman -Sy retries
+# outlast that when one ranked mirror times out (10 seconds each), which ends the install.
+# Give it ten minutes.
+path = "/etc/calamares/modules/shellprocess_initialize_pacman.conf"
+settings = open(path).read()
+change(' - command: "bash /etc/calamares/scripts/create-pacman-keyring"\n   verbose: true\n',
+       ' - command: "bash /etc/calamares/scripts/create-pacman-keyring"\n   verbose: true\n   timeout: 600\n')
+with open(path, "w") as out:
+    out.write(settings)
+PY
+
 # Nothing else is trimmed: the image is deliberately small already.

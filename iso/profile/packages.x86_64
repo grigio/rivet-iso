@@ -29,6 +29,23 @@ wpa_supplicant
 # the desktop's colors, made again from each wallpaper you pick
 matugen
 
+# --- the installer: CachyOS's Calamares and what its online install runs ----
+cachyos-calamares
+qt6-wayland
+arch-install-scripts
+cachyos-mirrorlist
+cachyos-v3-mirrorlist
+cachyos-v4-mirrorlist
+cachyos-rate-mirrors
+btrfs-progs
+dosfstools
+e2fsprogs
+exfatprogs
+f2fs-tools
+xfsprogs
+efibootmgr
+os-prober
+
 # --- small userspace that makes the live session usable --------------------
 sudo
 htop

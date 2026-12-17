@@ -1,0 +1,73 @@
+#!/usr/bin/env bash
+# Adds the Rivet desktop to the CachyOS system Calamares is installing. Calamares runs it
+# outside the new system, with the new system's root folder:
+#
+#   install-target packages ROOT        after pacstrap (shellprocess_rivet_packages.conf)
+#   install-target greeter ROOT USER    after CachyOS's login screen steps (shellprocess_rivet_greeter.conf)
+#
+# Nothing live-only goes across: the new system is pacstrapped from CachyOS's and Rivet's
+# repositories, and only the look below is copied from the live session.
+set -euo pipefail
+exec 2>&1
+
+phase="${1:-}" root="${2:-}"
+[[ -n "$root" && -d "$root/etc" && "$root" != / ]] || { echo "install-target: no new system at '$root'"; exit 1; }
+in_root() { arch-chroot "$root" "$@"; }
+
+# The Rivet desktop, and the optional parts of it the live session has.
+packages=(
+  rivet-keyring rivet-desktop
+  pipewire wireplumber polkit networkmanager matugen
+  wl-clipboard grim slurp xwayland-satellite
+)
+
+case "$phase" in
+  packages)
+    # Each new account starts with the live session's look: Dusk, the colors matugen made
+    # from it and the Retro style. The skel files' "Live session only" lines stay behind
+    # (the installer's window rule, no idle lock, the effects turned off for virtual
+    # machines), and so does the installer's dock entry.
+    skel="$root/etc/skel"
+    install -d "$skel/.config/rivet" "$skel/.config/rivet-shell" "$skel/.config/softcore"
+    install -m644 /etc/skel/.config/rivet/look /etc/skel/.config/rivet/colors.css "$skel/.config/rivet/"
+    sed -e 's/^\(dock_apps=\)rivet-mixtape-install,/\1/' -e '/^# Live session only:/,/^idle_on=false$/d' \
+      /etc/skel/.config/rivet-shell/settings >"$skel/.config/rivet-shell/settings"
+    sed -e '/^# Live session only:/,/^shadows=false$/d' \
+      /etc/skel/.config/softcore/settings >"$skel/.config/softcore/settings"
+    install -m644 /etc/skel/.config/user-dirs.dirs /etc/skel/.config/user-dirs.locale "$skel/.config/"
+    for dir in Desktop Documents Downloads Music Pictures Public Templates Videos; do
+      install -d "$skel/$dir"
+    done
+
+    # pacman.conf here is /etc/pacman-more.conf with [rivet], and the keyring came from the
+    # live session, which trusts Rivet's key (rivet-keyring).
+    for attempt in 1 2 3; do
+      in_root pacman -S --noconfirm --needed "${packages[@]}" && exit 0
+      echo "install-target: pacman failed (attempt $attempt), trying again"
+      sleep 5
+    done
+    exit 1
+    ;;
+  greeter)
+    user="${3:-}"
+    [[ -n "$user" ]] || { echo "install-target: no user name"; exit 1; }
+    # Rivet Greeter in Softcore, through greetd, as rivet-desktop's example has it.
+    install -Dm644 "$root/usr/share/rivet-desktop/greetd.toml" "$root/etc/greetd/config.toml"
+    in_root systemctl enable --force greetd.service
+    # The login screen shows each person's wallpaper and look from /var/lib/rivet-greeter.
+    # Leave the new account's there now, so the first login screen has Dusk and the Retro
+    # style too; Rivet Shell keeps it up to date from then on.
+    in_root rivet-greeter --setup || true
+    in_root runuser -u "$user" -- env HOME="/home/$user" \
+      rivet-greeter sync --wallpaper /usr/share/backgrounds/rivet/dusk.png || true
+    look="$root/var/lib/rivet-greeter/$user/look"
+    if [[ -f "$look" ]]; then
+      sed -i '/^style=/d' "$look"
+      echo 'style=retro' >>"$look"
+    fi
+    ;;
+  *)
+    echo "usage: install-target packages ROOT | greeter ROOT USER"
+    exit 1
+    ;;
+esac
