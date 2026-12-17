@@ -5,19 +5,20 @@
   </picture>
 </p>
 
-# Rivet live ISO
+# Rivet Mixtape
 
-[![Live ISO](https://github.com/rivetsoft/rivet-iso/actions/workflows/iso.yml/badge.svg)](https://github.com/rivetsoft/rivet-iso/actions/workflows/iso.yml)
-[![Latest release](https://img.shields.io/github/v/release/rivetsoft/rivet-iso)](https://github.com/rivetsoft/rivet-iso/releases/latest)
+A CachyOS-based live ISO you can boot, try and install. Softcore's scrolling columns of windows, Rivet Shell's panels, dock and launcher, the Rivet Greeter login screen and a dozen Rivet apps, all in your wallpaper's colors and in Modern, Retro or Glass.
+
+[![ISO](https://github.com/rivetsoft/rivet-mixtape/actions/workflows/iso.yml/badge.svg)](https://github.com/rivetsoft/rivet-mixtape/actions/workflows/iso.yml)
+[![Latest release](https://img.shields.io/github/v/release/rivetsoft/rivet-mixtape)](https://github.com/rivetsoft/rivet-mixtape/releases/latest)
 [![Platform: x86_64 with AVX2](https://img.shields.io/badge/platform-x86__64%20%2F%20AVX2-informational)](#download)
 ![Status: early](https://img.shields.io/badge/status-early-yellow)
 
-**Try the whole desktop. Commit to nothing.** A CachyOS-based live ISO that starts straight
-into Softcore and Rivet Shell, with the Rivet apps installed from Rivet's own pacman
-repository. Start it in a virtual machine or from a USB stick: nothing gets installed, and a
-restart puts everything back.
+**Try the whole desktop. Commit to nothing.** It starts straight into Softcore and Rivet Shell,
+with every released Rivet app but Rivet Manager, from Rivet's own pacman repository. Start it in a virtual machine
+or from a USB stick: nothing gets installed, and a restart puts everything back.
 
-The live ISO was created by [Luigi Maselli (grigio)](https://github.com/grigio). The website
+Rivet Mixtape was created by [Luigi Maselli (grigio)](https://github.com/grigio). The website
 and the docs are at [rivetsoft.org](https://rivetsoft.org/).
 
 ![The live session: Rivet Shell's launcher open over the Dusk wallpaper, with the panel, the clock and system widgets and the dock, in the Retro style and the colors made from Dusk](docs/live-session.jpg)
@@ -30,11 +31,14 @@ pre-releases. [Where it's going](#where-its-going) has what comes next.
 - **Softcore**, the compositor, started by greetd and signed in as `liveuser`, who can use
   `sudo` without a password. It starts **Rivet Shell**: the panel, dock, launcher, quick
   settings and wallpaper.
-- **Rivet Files, Rivet Edit, Rivet Terminal, Rivet Snip, Rivet Reader, Rivet Notes and Rivet
-  Calendar.**
+- **Rivet Files, Rivet Edit, Rivet Terminal, Rivet Notes, Rivet FTP, Rivet Snip, Rivet Vice,
+  Rivet Calendar, Rivet Color, Rivet Long Shot, Rivet Reader and Rivet Fetch**, with `rivetctl`
+  and the `rivet` command, all through the `rivet-desktop` package, which also makes them the
+  apps for what they open.
 - **Rivet Greeter**, the login screen if you log out.
-- **Rivet's own look:** the Dusk wallpaper, the Retro style and the colors made from Dusk, as
-  on the desktop in [rivetsoft/apps](https://github.com/rivetsoft/apps)' README.
+- **Rivet's own look:** the Dusk wallpaper from `rivet-wallpapers`, the Retro style and the
+  colors made from Dusk, made again by `matugen` for any wallpaper you pick, as on the desktop
+  in [rivetsoft/apps](https://github.com/rivetsoft/apps)' README.
 - CachyOS's kernel (`linux-cachyos`), PipeWire, NetworkManager, `grim`, `slurp`,
   `wl-clipboard` and `htop`. No other desktop, and no Rivet Manager: pacman updates the Rivet
   packages with the rest of the system.
@@ -45,10 +49,10 @@ their versions.
 
 ## Download
 
-Download the `.iso` file from the [latest release](https://github.com/rivetsoft/rivet-iso/releases/latest).
-It's about 1 GB and needs an x86_64 processor with AVX2, because CachyOS builds its packages
+Download the `.iso` file from the [latest release](https://github.com/rivetsoft/rivet-mixtape/releases/latest).
+It's about 1.2 GB and needs an x86_64 processor with AVX2, because CachyOS builds its packages
 for x86-64-v3. GitHub shows each file's SHA-256 checksum on the release; compare yours with
-`sha256sum rivet-cachyos-*-x86_64.iso`.
+`sha256sum rivet-mixtape-*-x86_64.iso`.
 
 ## Try it in a virtual machine
 
@@ -72,7 +76,7 @@ sudo dd if=FILE of=/dev/sdX bs=4M status=progress oflag=sync
 
 Restart and choose the stick in the computer's boot menu. The ISO's boot loader isn't signed
 for Secure Boot, so turn Secure Boot off first. The steps are also on
-[rivetsoft.org](https://rivetsoft.org/docs/getting-started/live/).
+[rivetsoft.org](https://rivetsoft.org/docs/getting-started/mixtape/).
 
 ## Build it yourself
 
@@ -102,8 +106,8 @@ ISO is out within a day of a Rivet package changing. Any other release is a tag 
 
 ## Where it's going
 
-The plan is an installable CachyOS-based system with the Rivet desktop from the first boot,
-kept up to date through pacman. Today it's a live ISO only.
+The installer is on its way: Rivet Mixtape will install a CachyOS-based system with the Rivet
+desktop from the first boot, kept up to date through pacman. Until then it only runs live.
 
 ## Contributing
 
@@ -113,7 +117,8 @@ changing the profile.
 
 ## Credits
 
-- [Luigi Maselli (grigio)](https://github.com/grigio) created the live ISO and its build.
+- [Luigi Maselli (grigio)](https://github.com/grigio) created Rivet Mixtape, first called rivet-iso,
+  and its build.
 - The base system and kernel are [CachyOS](https://cachyos.org/)'s. This is a CachyOS-based
   image, not a CachyOS release, and isn't made or endorsed by the CachyOS team.
 - It's built with [archiso](https://gitlab.archlinux.org/archlinux/archiso) and boots with

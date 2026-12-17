@@ -12,11 +12,11 @@
 # shellcheck disable=SC1091
 . "$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)/brand.env"
 
-# Rivet live ISO — CachyOS base, minimal Rivet desktop.
-iso_name="rivet-cachyos"
+# Rivet Mixtape: a CachyOS-based live ISO with the Rivet desktop.
+iso_name="rivet-mixtape"
 iso_label="RIVET_$(date --date="@${SOURCE_DATE_EPOCH:-$(date +%s)}" +%Y%m)"
 iso_publisher="Rivet <https://rivetsoft.org>"
-iso_application="${OS_NAME} Live (${OS_BASE})"
+iso_application="${OS_NAME} (${OS_BASE})"
 iso_version="$(date --date="@${SOURCE_DATE_EPOCH:-$(date +%s)}" +%Y.%m.%d)"
 install_dir="rivet"
 # archiso has no built-in Limine mode; these are defined in

@@ -8,15 +8,11 @@ if [[ -f /etc/pam.d/greetd ]]; then
   sed -i '/pam_securetty\.so/d' /etc/pam.d/greetd
 fi
 
-# Initialise the pacman keyring so `pacman -Syu` works in the live system, and
-# trust Rivet's signing key so its repository can be used there too.
+# Initialise the pacman keyring so `pacman -Syu` works in the live system.
+# rivet-keyring (from rivet-desktop) trusts Rivet's signing key, so its
+# repository can be used there too.
 pacman-key --init
-pacman-key --populate archlinux cachyos
-if [[ -f /root/rivet.asc ]]; then
-  pacman-key --add /root/rivet.asc
-  pacman-key --lsign-key 9D6850C37B9F5792F8B95E9FE72BA066C6912598
-  rm -f /root/rivet.asc
-fi
+pacman-key --populate archlinux cachyos rivet
 
 # Softcore's own portal answers screenshot/screen-sharing requests. Mask the
 # generic GTK backend so it cannot fight with it over those interfaces.

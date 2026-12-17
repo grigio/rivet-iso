@@ -2,9 +2,9 @@
 
 ## What this is
 
-A minimal CachyOS-based live ISO that boots straight into the Rivet desktop:
-Softcore (compositor, spawns Rivet Shell), Rivet Shell and the everyday Rivet
-apps. Rivet Greeter is the login screen after logout; greetd autologins
+Rivet Mixtape: a minimal CachyOS-based live ISO that boots straight into the Rivet desktop:
+Softcore (compositor, spawns Rivet Shell), Rivet Shell and every released Rivet
+app but Rivet Manager, all through the `rivet-desktop` package. Rivet Greeter is the login screen after logout; greetd autologins
 `liveuser` into Softcore.
 
 ## Rules
@@ -19,15 +19,17 @@ apps. Rivet Greeter is the login screen after logout; greetd autologins
   write `@OS_NAME@`, `@OS_BASE@` or `@OS_HOSTNAME@` and `build.sh` fills them in.
   os-release keeps `ID=cachyos` and `ID_LIKE=arch`.
 - The look matches the desktop in rivetsoft/apps' README: Dusk, the colors matugen
-  makes from it (`skel/.config/rivet/colors.css`) and the Retro style. Brand
+  makes from it (`skel/.config/rivet/colors.css`) and the Retro style. Dusk comes from
+  the `rivet-wallpapers` package (`/usr/share/backgrounds/rivet/dusk.png`). Brand
   pictures come from the site's masters (`public/brand/masters`); the mascot
   stays off the desktop, the boot menu and the login screen.
 - Session behaviour lives in the airootfs overlay (greetd config, Softcore
   settings, skel files), not in post-install scripts.
 - `.github/workflows/iso.yml` builds the ISO on `v*` tags and attaches it to
-  the release; the tag must match `VERSION`.
+  the release as `rivet-mixtape-<date>-x86_64.iso` (`iso_name` in `profiledef.sh`); the tag must match `VERSION`.
 - `.github/workflows/new-rivet-packages.yml` runs daily: when the `[rivet]`
-  packages the profile installs change, it bumps `VERSION`'s patch number,
+  packages the profile installs change (`rivet-desktop` and every `[rivet]`
+  package it depends on), it bumps `VERSION`'s patch number,
   tags it, makes the release with the versions in its notes and
   `rivet-packages.txt`, and starts `iso.yml` for the tag.
 

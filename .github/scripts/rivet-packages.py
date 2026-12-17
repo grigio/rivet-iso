@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Rivet packages in the live ISO, read from the [rivet] repository database.
+"""Rivet packages in Rivet Mixtape, read from the [rivet] repository database.
 
   rivet-packages.py versions PACKAGES_FILE DB_URL
       Print "name version" for every package the profile installs from
@@ -73,7 +73,7 @@ def read_list(path):
 def notes(new_path, old_path=None):
     new = read_list(new_path)
     old = read_list(old_path) if old_path else None
-    print("A fresh live ISO, because the Rivet packages inside it changed.")
+    print("A fresh Rivet Mixtape, because the Rivet packages on it changed.")
     print("The ISO is attached to this release a few minutes after it appears.")
     print()
     if old is not None:

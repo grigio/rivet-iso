@@ -31,7 +31,7 @@ echo "==> Booting $ISO in an interactive window (GPU: $GPU)"
 echo "==> Runtime files in $RESULT (close the window to stop the VM)"
 
 exec qemu-system-x86_64 \
-  -name rivet-live-iso \
+  -name rivet-mixtape \
   -enable-kvm -cpu host -m 4096 -smp 4 \
   -drive if=pflash,format=raw,readonly=on,file=/usr/share/edk2/x64/OVMF_CODE.4m.fd \
   -drive if=pflash,format=raw,file="$RESULT/OVMF_VARS.fd" \
