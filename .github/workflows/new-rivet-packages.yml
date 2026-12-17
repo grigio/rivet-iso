@@ -1,0 +1,108 @@
+name: New Rivet packages
+
+# Once a day, reads the versions of the Rivet packages the ISO installs from
+# the [rivet] repository's database. When they differ from the list attached
+# to the latest release (rivet-packages.txt), it bumps VERSION's patch number,
+# pushes the "Release vX.Y.Z" commit and its tag together, makes the release
+# with the package versions in its notes, and starts iso.yml for the tag.
+#
+# Tags pushed with GITHUB_TOKEN don't start other workflows, so iso.yml is
+# started with workflow_dispatch, the one event GITHUB_TOKEN may trigger.
+# No token from another repository is needed: the database is public.
+
+on:
+  schedule:
+    - cron: '23 7 * * *'
+  workflow_dispatch:
+    inputs:
+      force:
+        description: 'Release even if no Rivet package changed'
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  actions: write
+
+# One run at a time, and a queued run never cancels one that is tagging.
+concurrency:
+  group: new-rivet-packages
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      RIVET_DB_URL: https://github.com/rivetsoft/apps/releases/download/arch/rivet.db
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Read the Rivet package versions
+        id: check
+        env:
+          FORCE: ${{ github.event.inputs.force || 'false' }}
+        run: |
+          set -euo pipefail
+          dir="$RUNNER_TEMP/rivet"
+          mkdir -p "$dir"
+          python3 -I .github/scripts/rivet-packages.py versions \
+            iso/profile/packages.x86_64 "$RIVET_DB_URL" >"$dir/rivet-packages.txt"
+          cat "$dir/rivet-packages.txt"
+
+          last="$(gh release view --json tagName --jq .tagName 2>/dev/null || true)"
+          if [[ -n "$last" ]] && gh release download "$last" \
+              --pattern rivet-packages.txt --dir "$dir/old" 2>/dev/null; then
+            if cmp -s "$dir/old/rivet-packages.txt" "$dir/rivet-packages.txt" && [[ "$FORCE" != true ]]; then
+              echo "Same packages as $last; nothing to release."
+              echo "changed=false" >>"$GITHUB_OUTPUT"
+              exit 0
+            fi
+          else
+            echo "No package list on ${last:-any release}; releasing one."
+            rm -rf "$dir/old"
+          fi
+          echo "changed=true" >>"$GITHUB_OUTPUT"
+
+      - name: Tag the release
+        id: tag
+        if: steps.check.outputs.changed == 'true'
+        run: |
+          set -euo pipefail
+          IFS=. read -r major minor patch < <(tr -d '[:space:]' <VERSION)
+          tag="v$major.$minor.$((patch + 1))"
+          echo "${tag#v}" >VERSION
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Release $tag" -- VERSION
+          git tag "$tag"
+          # Both or neither: this fails if main moved since checkout or the
+          # tag already exists, so two runs can never both tag.
+          git push --atomic origin HEAD:refs/heads/main "refs/tags/$tag"
+          echo "tag=$tag" >>"$GITHUB_OUTPUT"
+
+      - name: Make the release
+        if: steps.check.outputs.changed == 'true'
+        env:
+          TAG: ${{ steps.tag.outputs.tag }}
+        run: |
+          set -euo pipefail
+          dir="$RUNNER_TEMP/rivet"
+          old=()
+          [[ -f "$dir/old/rivet-packages.txt" ]] && old=("$dir/old/rivet-packages.txt")
+          python3 -I .github/scripts/rivet-packages.py notes \
+            "$dir/rivet-packages.txt" "${old[@]}" >"$dir/notes.md"
+          gh release create "$TAG" "$dir/rivet-packages.txt" \
+            --verify-tag --title "$TAG" --notes-file "$dir/notes.md"
+
+      - name: Build the ISO
+        if: steps.check.outputs.changed == 'true'
+        env:
+          TAG: ${{ steps.tag.outputs.tag }}
+        run: gh workflow run iso.yml --ref "$TAG" -f tag="$TAG"
