@@ -16,15 +16,15 @@ A CachyOS-based live ISO you can boot, try and install. Softcore's scrolling col
 
 **Try the whole desktop. Commit to nothing.** It starts straight into Softcore and Rivet Shell,
 with every released Rivet app but Rivet Manager, from Rivet's own pacman repository. Start it in a virtual machine
-or from a USB stick: nothing gets installed, and a restart puts everything back.
+or from a USB stick: nothing gets installed until you ask, and a restart puts everything back.
 
 Rivet Mixtape was created by [Luigi Maselli (grigio)](https://github.com/grigio). The website
 and the docs are at [rivetsoft.org](https://rivetsoft.org/).
 
 ![The live session: Rivet Shell's launcher open over the Dusk wallpaper, with the panel, the clock and system widgets and the dock, in the Retro style and the colors made from Dusk](docs/live-session.jpg)
 
-**Early:** there's no installer yet, so it only runs live, and Softcore and Rivet Shell are
-pre-releases. [Where it's going](#where-its-going) has what comes next.
+**Early:** the installer is new and needs an internet connection, and Softcore and Rivet Shell
+are pre-releases. [Where it's going](#where-its-going) has what comes next.
 
 ## What's on it
 
@@ -39,6 +39,8 @@ pre-releases. [Where it's going](#where-its-going) has what comes next.
 - **Rivet's own look:** the Dusk wallpaper from `rivet-wallpapers`, the Retro style and the
   colors made from Dusk, made again by `matugen` for any wallpaper you pick, as on the desktop
   in [rivetsoft/apps](https://github.com/rivetsoft/apps)' README.
+- **Install Rivet Mixtape**, first in the dock: CachyOS's own installer, set up for the Rivet
+  desktop. [Install it](#install-it) has what it does.
 - CachyOS's kernel (`linux-cachyos`), PipeWire, NetworkManager, `grim`, `slurp`,
   `wl-clipboard` and `htop`. No other desktop, and no Rivet Manager: pacman updates the Rivet
   packages with the rest of the system.
@@ -90,6 +92,22 @@ Restart and choose the stick in the computer's boot menu. The ISO's boot loader 
 for Secure Boot, so turn Secure Boot off first. The steps are also on
 [rivetsoft.org](https://rivetsoft.org/docs/getting-started/mixtape/).
 
+## Install it
+
+Liked it? Open **Install Rivet Mixtape** from the dock or the launcher. It's CachyOS's own
+installer, Calamares, with CachyOS's pages for the language, keyboard, boot loader, disk,
+packages and your account, and no desktop page: the Rivet desktop is the desktop.
+
+It downloads a fresh CachyOS from CachyOS's repositories and adds `rivet-desktop` from Rivet's,
+so it needs an internet connection. What you get is a plain CachyOS install (it calls itself
+CachyOS) with CachyOS's repositories, mirrors and keys, plus Rivet's `[rivet]` repository and
+key, so one `sudo pacman -Syu` updates all of it. There's no Rivet Manager: pacman keeps the
+Rivet apps up to date too.
+
+It starts at Rivet Greeter, and signs you in to Softcore and Rivet Shell in Dusk and the Retro
+style, like the live session. Nothing else from the live session comes along: no `liveuser`,
+no automatic login and no `sudo` without a password.
+
 ## Build it yourself
 
 On CachyOS (or in its `cachyos/cachyos` container, as the release workflow does), with
@@ -119,8 +137,8 @@ points this README's commands at its file name.
 
 ## Where it's going
 
-The installer is on its way: Rivet Mixtape will install a CachyOS-based system with the Rivet
-desktop from the first boot, kept up to date through pacman. Until then it only runs live.
+The installer only installs over the internet: installing from the ISO itself, with no
+connection, isn't there yet.
 
 ## Contributing
 
@@ -134,6 +152,8 @@ changing the profile.
   and its build.
 - The base system and kernel are [CachyOS](https://cachyos.org/)'s. This is a CachyOS-based
   image, not a CachyOS release, and isn't made or endorsed by the CachyOS team.
+- The installer is CachyOS's build of [Calamares](https://calamares.io/), with CachyOS's
+  settings for an online install and a few of Rivet Mixtape's own on top.
 - It's built with [archiso](https://gitlab.archlinux.org/archlinux/archiso) and boots with
   [Limine](https://codeberg.org/Limine/Limine).
 - The Rivet packages come from the `[rivet]` repository in

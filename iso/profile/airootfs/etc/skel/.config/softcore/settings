@@ -1,4 +1,4 @@
-# Softcore settings for the live session.
+# Softcore settings for the live session, and for each account the installer makes.
 # Start Rivet Shell: the panel, dock, launcher and wallpaper.
 spawn=rivet-shell
 
@@ -6,8 +6,10 @@ spawn=rivet-shell
 # (Rivet Shell keeps it in step when the colors change).
 border_active=#ffb0ce
 
-# No GPU in a live VM: skip the expensive effects so the desktop stays crisp
-# and responsive on software rendering (and on modest real hardware).
+# Live session only: the installer opens the screen's whole width, so its pages fit, and with
+# no GPU in a live VM the expensive effects are off to keep the desktop crisp and responsive
+# on software rendering. The installer leaves these lines out of new accounts.
+rule.installer=app-id=io.calamares.calamares maximized
 animations=false
 blur=false
 shadows=false

@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+# Install Rivet Mixtape: CachyOS's own Calamares, with the settings customize_airootfs.sh made
+# from CachyOS's online install (/etc/calamares/settings.conf). Started by the
+# "Install Rivet Mixtape" launcher and dock entry.
+set -u
+
+if (( EUID != 0 )); then
+  # As root, through polkit, still drawn on this Wayland session.
+  exec pkexec /usr/bin/env \
+    WAYLAND_DISPLAY="${WAYLAND_DISPLAY:-}" \
+    XDG_RUNTIME_DIR="${XDG_RUNTIME_DIR:-}" \
+    XDG_CURRENT_DESKTOP="${XDG_CURRENT_DESKTOP:-}" \
+    XDG_SESSION_TYPE="${XDG_SESSION_TYPE:-}" \
+    DISPLAY="${DISPLAY:-}" \
+    XAUTHORITY="${XAUTHORITY:-}" \
+    HOME=/root \
+    "$0" "$@"
+fi
+
+# As CachyOS's own launcher does: a clock in sync, so the keys pacman checks aren't
+# from the future.
+timedatectl set-ntp true >/dev/null 2>&1 || true
+
+mkdir -p /var/log/rivet-mixtape
+exec calamares "$@" >>/var/log/rivet-mixtape/installer.log 2>&1

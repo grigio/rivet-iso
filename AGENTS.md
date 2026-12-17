@@ -5,7 +5,8 @@
 Rivet Mixtape: a minimal CachyOS-based live ISO that boots straight into the Rivet desktop:
 Softcore (compositor, spawns Rivet Shell), Rivet Shell and every released Rivet
 app but Rivet Manager, all through the `rivet-desktop` package. Rivet Greeter is the login screen after logout; greetd autologins
-`liveuser` into Softcore.
+`liveuser` into Softcore. Install Rivet Mixtape (first in the dock) installs CachyOS with
+`rivet-desktop` through CachyOS's Calamares.
 
 ## Rules
 
@@ -26,6 +27,17 @@ app but Rivet Manager, all through the `rivet-desktop` package. Rivet Greeter is
   stays off the desktop, the boot menu and the login screen.
 - Session behaviour lives in the airootfs overlay (greetd config, Softcore
   settings, skel files), not in post-install scripts.
+- The installer is CachyOS's own Calamares (`cachyos-calamares`), never one of our own and
+  never a fork of its config. `customize_airootfs.sh` makes `/etc/calamares/settings.conf`
+  from CachyOS's `settings_online.conf` by changing a few lines (no desktop page, Rivet's
+  two `shellprocess` steps, the `rivet-mixtape` branding) and stops the build if those lines
+  move. Our side is only `airootfs/etc/calamares/modules/shellprocess_rivet_*.conf`,
+  `airootfs/usr/local/lib/rivet-mixtape/install-target` (what the steps run),
+  `airootfs/etc/pacman-more.conf` (the installed system's pacman.conf, `[rivet]` added by
+  `build.sh`), the branding and the launcher (`usr/local/bin/rivet-mixtape-install`).
+  The installed system is plain CachyOS: its os-release, host name and boot entries stay
+  CachyOS's, and nothing live-only (liveuser, autologin, passwordless sudo, the motd)
+  reaches it. Skel lines marked "Live session only" are left out of new accounts.
 - `.github/workflows/iso.yml` builds the ISO on `v*` tags and attaches it to
   the release as `rivet-mixtape-<date>-x86_64.iso` (`iso_name` in `profiledef.sh`); the tag must match `VERSION`. When the tag is
   the latest release, it then rewrites README.md's `<!-- latest-iso -->` blocks with the

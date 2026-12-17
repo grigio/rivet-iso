@@ -1,11 +1,16 @@
-# Rivet Shell for the live session, set up like the desktop in rivetsoft/apps' README
+# Rivet Shell for the live session, and for each account the installer makes, set up like the desktop in rivetsoft/apps' README
 # (utilities/lib/readme-screenshots.sh): Dusk, in the dark colors matugen makes from it
 # (~/.config/rivet/colors.css) and the Retro style (~/.config/rivet/look). Everything else,
 # the panel, the widgets and the launcher, is Rivet Shell's own default.
 wallpaper=/usr/share/backgrounds/rivet/dusk.png
 wallpaper_dir=/usr/share/backgrounds/rivet
 color_mode=dark
-# The dock's apps, as by default, without the browser the ISO doesn't have.
-dock_apps=rivet-files,rivet-terminal,rivet-edit,rivet-notes
+# The dock's apps, as by default, without the browser the ISO doesn't have, and with the
+# installer first (the installer leaves that one out).
+dock_apps=rivet-mixtape-install,rivet-files,rivet-terminal,rivet-edit,rivet-notes
 # Softcore's window borders follow the desktop's accent.
 softcore_color.border_active=accent
+
+# Live session only: nothing dims, locks or sleeps when idle, so a long install never ends at
+# the lock screen. The installer leaves these lines out of new accounts.
+idle_on=false

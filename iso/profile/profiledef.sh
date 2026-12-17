@@ -35,4 +35,6 @@ file_permissions=(
   ["/etc/gshadow"]="0:0:400"
   ["/root"]="0:0:700"
   ["/etc/sudoers.d/99-liveuser"]="0:0:440"
+  ["/usr/local/bin/rivet-mixtape-install"]="0:0:755"
+  ["/usr/local/lib/rivet-mixtape/install-target"]="0:0:755"
 )
