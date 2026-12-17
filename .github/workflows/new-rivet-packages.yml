@@ -75,7 +75,7 @@ jobs:
         if: steps.check.outputs.changed == 'true'
         run: |
           set -euo pipefail
-          IFS=. read -r major minor patch < <(tr -d '[:space:]' <VERSION)
+          IFS=. read -r major minor patch <<<"$(tr -d '[:space:]' <VERSION)"
           tag="v$major.$minor.$((patch + 1))"
           echo "${tag#v}" >VERSION
           git config user.name 'github-actions[bot]'
