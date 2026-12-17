@@ -1,5 +1,5 @@
-NAME="Rivet"
-PRETTY_NAME="Rivet Live (CachyOS)"
+NAME="@OS_NAME@"
+PRETTY_NAME="@OS_NAME@ Live (@OS_BASE@)"
 ID=cachyos
 ID_LIKE=arch
 BUILD_ID=rolling

@@ -1,10 +1,8 @@
-Rivet Live - CachyOS based
-==========================
+@OS_NAME@ Live (@OS_BASE@)
 
-Softcore + Rivet Shell with the essential Rivet apps. You are logged in as
-'liveuser'; the desktop starts automatically. Logging out shows Rivet Greeter.
+Break whatever you like: nothing here is kept, and a restart puts it all back.
 
-Apps:     Files, Edit, Terminal, Snip, Reader, Notes, Calendar
-Shell:    Rivet Shell (panel, dock, launcher)
-Compositor: Softcore
-To get a root shell:  sudo -i
+On it:  Softcore, Rivet Shell, and Rivet Files, Edit, Terminal, Snip, Reader,
+        Notes and Calendar
+You:    liveuser, and sudo needs no password (sudo -i for a root shell)
+Early:  there's no installer yet, so it only runs live.

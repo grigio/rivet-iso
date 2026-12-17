@@ -1,7 +1,7 @@
 <p>
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/rivetsoft-logo-dark.svg">
-    <img src="docs/rivetsoft-logo.svg" width="280" alt="Rivetsoft">
+    <source media="(prefers-color-scheme: dark)" srcset="docs/brand/rivetsoft-lockup-modern-dark.svg">
+    <img src="docs/brand/rivetsoft-lockup-modern-light.svg" width="280" alt="Rivetsoft">
   </picture>
 </p>
 
@@ -20,7 +20,7 @@ restart puts everything back.
 The live ISO was created by [Luigi Maselli (grigio)](https://github.com/grigio). The website
 and the docs are at [rivetsoft.org](https://rivetsoft.org/).
 
-![The live session: Rivet Terminal listing the Rivet packages inside, beside Rivet Edit with Softcore's settings, on Rivet Shell's panel and dock](docs/live-session.jpg)
+![The live session: Rivet Shell's launcher open over the Dusk wallpaper, with the panel, the clock and system widgets and the dock, in the Retro style and the colors made from Dusk](docs/live-session.jpg)
 
 **Early:** there's no installer yet, so it only runs live, and Softcore and Rivet Shell are
 pre-releases. [Where it's going](#where-its-going) has what comes next.
@@ -33,6 +33,8 @@ pre-releases. [Where it's going](#where-its-going) has what comes next.
 - **Rivet Files, Rivet Edit, Rivet Terminal, Rivet Snip, Rivet Reader, Rivet Notes and Rivet
   Calendar.**
 - **Rivet Greeter**, the login screen if you log out.
+- **Rivet's own look:** the Dusk wallpaper, the Retro style and the colors made from Dusk, as
+  on the desktop in [rivetsoft/apps](https://github.com/rivetsoft/apps)' README.
 - CachyOS's kernel (`linux-cachyos`), PipeWire, NetworkManager, `grim`, `slurp`,
   `wl-clipboard` and `htop`. No other desktop, and no Rivet Manager: pacman updates the Rivet
   packages with the rest of the system.
@@ -86,7 +88,8 @@ On CachyOS (or in its `cachyos/cachyos` container, as the release workflow does)
 `build.sh` uses `sudo` for `mkarchiso` and its own pacman keyring, which it keeps in a scratch
 folder, so nothing is installed on your computer. `run.sh` and `test.sh` need QEMU and OVMF
 (`edk2-ovmf`), and `test.sh` also ImageMagick. `RIVET_QEMU_GPU=std|qxl|virtio` and
-`RIVET_QEMU_DISPLAY` change `run.sh`'s graphics and window. `iso/profile/` is the archiso profile, and `iso/profile/packages.x86_64` is the list
+`RIVET_QEMU_DISPLAY` change `run.sh`'s graphics and window. The name the ISO shows (boot
+menu, console, os-release) is in `iso/profile/brand.env`. `iso/profile/` is the archiso profile, and `iso/profile/packages.x86_64` is the list
 of what goes on the ISO.
 
 ## How releases happen

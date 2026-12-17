@@ -15,6 +15,13 @@ apps. Rivet Greeter is the login screen after logout; greetd autologins
   what ships. Builds run on a copy in a scratch directory: edit the profile,
   not generated files. `iso/out/`, `iso/run/` and `iso/test-results/` are
   generated and gitignored.
+- The system's name is in `iso/profile/brand.env`, and nowhere else: profile files
+  write `@OS_NAME@`, `@OS_BASE@` or `@OS_HOSTNAME@` and `build.sh` fills them in.
+  os-release keeps `ID=cachyos` and `ID_LIKE=arch`.
+- The look matches the desktop in rivetsoft/apps' README: Dusk, the colors matugen
+  makes from it (`skel/.config/rivet/colors.css`) and the Retro style. Brand
+  pictures come from the site's masters (`public/brand/masters`); the mascot
+  stays off the desktop, the boot menu and the login screen.
 - Session behaviour lives in the airootfs overlay (greetd config, Softcore
   settings, skel files), not in post-install scripts.
 - `.github/workflows/iso.yml` builds the ISO on `v*` tags and attaches it to

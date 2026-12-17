@@ -27,14 +27,20 @@ fi
 
 # Rivet Greeter's package makes its shared folder (greetd runs it as its own
 # user, which cannot read anyone's home); --setup checks it. Then leave
-# liveuser's wallpaper and look there so the greeter has something to show
-# after logout.
+# liveuser's wallpaper and colors there (Dusk, and the colors in
+# ~/.config/rivet/colors.css) so the greeter shows the live desktop's look after
+# logout. sync leaves no style, so the Retro one from ~/.config/rivet/look is
+# added; Rivet Shell leaves its whole look there again when it starts.
 if command -v rivet-greeter >/dev/null 2>&1; then
   rivet-greeter --setup >/dev/null 2>&1 || true
   if id liveuser >/dev/null 2>&1; then
-    runuser -u liveuser -- rivet-greeter sync \
-      --wallpaper /usr/share/backgrounds/rivet-wallpaper.png \
-      --name 'Rivet Live' >/dev/null 2>&1 || true
+    runuser -u liveuser -- env HOME=/home/liveuser rivet-greeter sync \
+      --wallpaper /usr/share/backgrounds/rivet/dusk.png >/dev/null 2>&1 || true
+    look=/var/lib/rivet-greeter/liveuser/look
+    if [[ -f "$look" ]]; then
+      sed -i '/^style=/d' "$look"
+      echo 'style=retro' >>"$look"
+    fi
   fi
 fi
 
