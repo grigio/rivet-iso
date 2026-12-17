@@ -1,7 +1,7 @@
 <p>
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/brand/rivetsoft-lockup-modern-dark.svg">
-    <img src="docs/brand/rivetsoft-lockup-modern-light.svg" width="280" alt="Rivetsoft">
+    <source media="(prefers-color-scheme: dark)" srcset="docs/brand/rivet-mixtape-lockup-dark-256.png">
+    <img src="docs/brand/rivet-mixtape-lockup-light-256.png" width="342" alt="Rivet Mixtape by Rivetsoft">
   </picture>
 </p>
 
