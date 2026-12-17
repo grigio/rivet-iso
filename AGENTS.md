@@ -21,7 +21,8 @@ app but Rivet Manager, all through the `rivet-desktop` package. Rivet Greeter is
 - The look matches the desktop in rivetsoft/apps' README: Dusk, the colors matugen
   makes from it (`skel/.config/rivet/colors.css`) and the Retro style. Dusk comes from
   the `rivet-wallpapers` package (`/usr/share/backgrounds/rivet/dusk.png`). Brand
-  pictures come from the site's masters (`public/brand/masters`); the mascot
+  pictures come from the site's masters (Rivet Mixtape's own in `public/brand/rivet-mixtape`,
+  as PNGs, since its full SVGs draw their wear with filters); the mascot
   stays off the desktop, the boot menu and the login screen.
 - Session behaviour lives in the airootfs overlay (greetd config, Softcore
   settings, skel files), not in post-install scripts.
