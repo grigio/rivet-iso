@@ -52,11 +52,11 @@ their versions.
 ## Download
 
 <!-- latest-iso -->
-Download [rivet-mixtape-2026.12.17-x86_64.iso](https://github.com/rivetsoft/rivet-mixtape/releases/download/v0.1.4/rivet-mixtape-2026.12.17-x86_64.iso) from the
+Download [rivet-mixtape-2026.12.17-x86_64.iso](https://github.com/rivetsoft/rivet-mixtape/releases/download/v0.1.5/rivet-mixtape-2026.12.17-x86_64.iso) from the
 [latest release](https://github.com/rivetsoft/rivet-mixtape/releases/latest), or in a terminal:
 
 ```sh
-curl -LO https://github.com/rivetsoft/rivet-mixtape/releases/download/v0.1.4/rivet-mixtape-2026.12.17-x86_64.iso
+curl -LO https://github.com/rivetsoft/rivet-mixtape/releases/download/v0.1.5/rivet-mixtape-2026.12.17-x86_64.iso
 ```
 <!-- /latest-iso -->
 
