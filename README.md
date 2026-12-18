@@ -7,7 +7,7 @@
 
 # Rivet Mixtape
 
-A CachyOS-based live ISO you can boot, try and install. Softcore's scrolling columns of windows, Rivet Shell's panels, dock and launcher, the Rivet Greeter login screen and a dozen Rivet apps, all in your wallpaper's colors and in Modern, Retro or Glass.
+A CachyOS-based live ISO you can boot, try and install. Softcore's scrolling columns of windows, Rivet Shell's panels, dock and launcher, the Rivet Greeter login screen and a baker's dozen of Rivet apps, all in your wallpaper's colors and in Modern, Retro or Glass.
 
 [![ISO](https://github.com/rivetsoft/rivet-mixtape/actions/workflows/iso.yml/badge.svg)](https://github.com/rivetsoft/rivet-mixtape/actions/workflows/iso.yml)
 [![Latest release](https://img.shields.io/github/v/release/rivetsoft/rivet-mixtape)](https://github.com/rivetsoft/rivet-mixtape/releases/latest)
@@ -32,9 +32,9 @@ are pre-releases. [Where it's going](#where-its-going) has what comes next.
   `sudo` without a password. It starts **Rivet Shell**: the panel, dock, launcher, quick
   settings and wallpaper.
 - **Rivet Files, Rivet Edit, Rivet Terminal, Rivet Notes, Rivet FTP, Rivet Snip, Rivet Vice,
-  Rivet Calendar, Rivet Color, Rivet Long Shot, Rivet Reader and Rivet Fetch**, with `rivetctl`
-  and the `rivet` command, all through the `rivet-desktop` package, which also makes them the
-  apps for what they open.
+  Rivet Calendar, Rivet Color, Rivet Long Shot, Rivet Reader, Rivet Cinema and Rivet Fetch**,
+  with `rivetctl` and the `rivet` command, all through the `rivet-desktop` package, which also
+  makes them the apps for what they open.
 - **Rivet Greeter**, the login screen if you log out.
 - **Rivet's own look:** the Dusk wallpaper from `rivet-wallpapers`, the Retro style and the
   colors made from Dusk, made again by `matugen` for any wallpaper you pick, as on the desktop
