@@ -28,6 +28,8 @@ networkmanager
 wpa_supplicant
 # the desktop's colors, made again from each wallpaper you pick
 matugen
+# X11 programs, and programs run as root (GParted)
+xwayland-satellite
 
 # --- the installer: CachyOS's Calamares and what its online install runs ----
 cachyos-calamares
@@ -45,6 +47,38 @@ f2fs-tools
 xfsprogs
 efibootmgr
 os-prober
+
+# --- everyday basics: what the Rivet apps and quick settings don't cover ----
+# Installed systems get these too (install-target), but for wqy-zenhei, and also get
+# networkmanager-openvpn and CachyOS's package installer, too big for what they'd do here.
+# the web browser, and xdg-open, which Rivet's apps open links and files with
+firefox
+xdg-utils
+# fish as the login shell, with CachyOS's fish setup (Rivet Fetch as its greeting)
+fish
+cachyos-fish-config
+# sound for programs that speak PulseAudio or ALSA, Firefox included
+pipewire-pulse
+pipewire-alsa
+# Bluetooth in quick settings
+bluez
+bluez-utils
+# adding a VPN (WireGuard and others NetworkManager knows), a hidden or enterprise Wi-Fi
+# network, or a fixed address
+nm-connection-editor
+# mounting drives in Rivet Files, Windows drives, and partitioning and formatting
+udisks2
+ntfs-3g
+gparted
+# lets GParted, which runs as root, show its window
+xorg-xhost
+# printing: network printers show up on their own (Avahi), and Print Settings adds the rest
+cups
+system-config-printer
+# emoji, and Chinese, Japanese and Korean (installed systems get noto-fonts-cjk,
+# which is too big for the ISO)
+noto-fonts-emoji
+wqy-zenhei
 
 # --- small userspace that makes the live session usable --------------------
 sudo

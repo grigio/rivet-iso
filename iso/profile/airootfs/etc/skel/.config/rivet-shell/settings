@@ -5,9 +5,9 @@
 wallpaper=/usr/share/backgrounds/rivet/dusk.png
 wallpaper_dir=/usr/share/backgrounds/rivet
 color_mode=dark
-# The dock's apps, as by default, without the browser the ISO doesn't have, and with the
-# installer first (the installer leaves that one out).
-dock_apps=rivet-mixtape-install,rivet-files,rivet-terminal,rivet-edit,rivet-notes
+# The dock's apps, as by default (Firefox last), with the installer first (the installer
+# leaves that one out).
+dock_apps=rivet-mixtape-install,rivet-files,rivet-terminal,rivet-edit,rivet-notes,firefox
 # Softcore's window borders follow the desktop's accent.
 softcore_color.border_active=accent
 

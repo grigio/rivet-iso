@@ -1,7 +1,7 @@
 # Rivet Mixtape's look for CachyOS's Calamares. The installer is CachyOS's and so is the
 # system it installs (its os-release, boot entries and host name stay CachyOS's): only the
 # window's name, pictures and colors are Rivet Mixtape's, in Dusk's colors
-# (etc/skel/.config/rivet/colors.css). build.sh copies docs/live-session.jpg in as the slide.
+# (etc/skel/.config/rivet/colors.css). build.sh copies docs/live-session.jpg in for show.qml.
 ---
 componentName: rivet-mixtape
 welcomeStyleCalamares: false
@@ -28,8 +28,9 @@ images:
     productIcon:    "icon.png"
     productWelcome: "welcome.png"
 
-slideshow:
-    - "live-session.jpg"
+# The picture while it installs, whole at its own shape (a plain list of pictures crops it).
+slideshow: "show.qml"
+slideshowAPI: 2
 
 style:
     SidebarBackground:        "#21191c"
