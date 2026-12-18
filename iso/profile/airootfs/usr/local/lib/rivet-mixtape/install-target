@@ -14,11 +14,18 @@ phase="${1:-}" root="${2:-}"
 [[ -n "$root" && -d "$root/etc" && "$root" != / ]] || { echo "install-target: no new system at '$root'"; exit 1; }
 in_root() { arch-chroot "$root" "$@"; }
 
-# The Rivet desktop, and the optional parts of it the live session has.
+# The Rivet desktop, the optional parts of it the live session has, and the live session's
+# everyday basics (packages.x86_64), with Noto's Chinese, Japanese and Korean fonts in place of
+# the ISO's smaller wqy-zenhei, plus OpenVPN for NetworkManager and CachyOS's package installer,
+# which the ISO leaves out for size. CachyOS's own packages page picks most of these too, but
+# can be unticked; these can't.
 packages=(
   rivet-keyring rivet-desktop
   pipewire wireplumber polkit networkmanager matugen
-  wl-clipboard grim slurp xwayland-satellite
+  wl-clipboard grim slurp xwayland-satellite qt6-wayland htop
+  firefox xdg-utils fish cachyos-fish-config pipewire-pulse pipewire-alsa bluez bluez-utils
+  nm-connection-editor networkmanager-openvpn udisks2 ntfs-3g gparted xorg-xhost cups system-config-printer
+  cachyos-packageinstaller noto-fonts-emoji noto-fonts-cjk
 )
 
 case "$phase" in
@@ -39,14 +46,23 @@ case "$phase" in
       install -d "$skel/$dir"
     done
 
+    # Firefox for the web, before rivet-desktop's defaults for the rest.
+    install -Dm644 /etc/xdg/mimeapps.list "$root/etc/xdg/mimeapps.list"
+
     # pacman.conf here is /etc/pacman-more.conf with [rivet], and the keyring came from the
     # live session, which trusts Rivet's key (rivet-keyring).
+    installed=
     for attempt in 1 2 3; do
-      in_root pacman -S --noconfirm --needed "${packages[@]}" && exit 0
+      in_root pacman -S --noconfirm --needed "${packages[@]}" && { installed=1; break; }
       echo "install-target: pacman failed (attempt $attempt), trying again"
       sleep 5
     done
-    exit 1
+    [[ -n "$installed" ]] || exit 1
+
+    # fish's settings for new accounts: CachyOS's, greeting with Rivet Fetch (the skel file is
+    # cachyos-fish-config's, so it goes in after it). CachyOS's last step copies skel to the
+    # new account and makes fish its shell.
+    install -Dm644 /usr/local/lib/rivet-mixtape/config.fish "$skel/.config/fish/config.fish"
     ;;
   greeter)
     user="${3:-}"

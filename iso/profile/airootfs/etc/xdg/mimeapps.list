@@ -1,0 +1,8 @@
+# Rivet Mixtape's own defaults, for the live session and each system it installs: Firefox for
+# the web. They come before rivet-desktop's (/usr/share/applications/mimeapps.list), which
+# gives everything else to the Rivet apps; a person's own choices come before both.
+[Default Applications]
+x-scheme-handler/http=firefox.desktop;
+x-scheme-handler/https=firefox.desktop;
+text/html=firefox.desktop;
+application/xhtml+xml=firefox.desktop;

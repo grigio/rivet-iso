@@ -15,7 +15,8 @@ A CachyOS-based live ISO you can boot, try and install. Softcore's scrolling col
 ![Status: early](https://img.shields.io/badge/status-early-yellow)
 
 **Try the whole desktop. Commit to nothing.** It starts straight into Softcore and Rivet Shell,
-with every released Rivet app but Rivet Manager, from Rivet's own pacman repository. Start it in a virtual machine
+with every released Rivet app but Rivet Manager, from Rivet's own pacman repository, plus Firefox and the
+everyday basics the Rivet apps leave to others. Start it in a virtual machine
 or from a USB stick: nothing gets installed until you ask, and a restart puts everything back.
 
 Rivet Mixtape was created by [Luigi Maselli (grigio)](https://github.com/grigio). The website
@@ -41,6 +42,12 @@ are pre-releases. [Where it's going](#where-its-going) has what comes next.
   in [rivetsoft/apps](https://github.com/rivetsoft/apps)' README.
 - **Install Rivet Mixtape**, first in the dock: CachyOS's own installer, set up for the Rivet
   desktop. [Install it](#install-it) has what it does.
+- **Firefox**, the web browser: it opens the links you click in the Rivet apps, and it's last in
+  the dock.
+- **The everyday stuff we didn't write ourselves:** fish as the shell (CachyOS's setup, with
+  Rivet Fetch saying hello in each new terminal), GParted for disks and USB drives, Bluetooth,
+  printing, NetworkManager's connection editor for VPNs and trickier Wi-Fi, and fonts for emoji
+  and for Chinese, Japanese and Korean.
 - CachyOS's kernel (`linux-cachyos`), PipeWire, NetworkManager, `grim`, `slurp`,
   `wl-clipboard` and `htop`. No other desktop, and no Rivet Manager: pacman updates the Rivet
   packages with the rest of the system.
@@ -60,7 +67,7 @@ curl -LO https://github.com/rivetsoft/rivet-mixtape/releases/download/v0.1.5/riv
 ```
 <!-- /latest-iso -->
 
-It's about 1.2 GB and needs an x86_64 processor with AVX2, because CachyOS builds its packages
+It's about 1.7 GB and needs an x86_64 processor with AVX2, because CachyOS builds its packages
 for x86-64-v3. GitHub shows each file's SHA-256 checksum on the release; compare yours with
 <!-- latest-iso -->`sha256sum rivet-mixtape-2026.12.17-x86_64.iso`<!-- /latest-iso -->.
 
@@ -105,8 +112,11 @@ key, so one `sudo pacman -Syu` updates all of it. There's no Rivet Manager: pacm
 Rivet apps up to date too.
 
 It starts at Rivet Greeter, and signs you in to Softcore and Rivet Shell in Dusk and the Retro
-style, like the live session. Nothing else from the live session comes along: no `liveuser`,
-no automatic login and no `sudo` without a password.
+style, like the live session, with fish as your shell. Firefox and the rest of the basics come
+along too, with Noto's fuller Chinese, Japanese and Korean fonts in place of the ISO's smaller
+one, OpenVPN for NetworkManager, and CachyOS's package installer for more software. They're
+installed even if you untick them on the packages page. Nothing live-only comes along: no
+`liveuser`, no automatic login and no `sudo` without a password.
 
 ## Build it yourself
 

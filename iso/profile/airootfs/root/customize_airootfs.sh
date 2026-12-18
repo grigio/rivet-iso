@@ -21,6 +21,14 @@ if [[ -f /usr/share/dbus-1/services/org.freedesktop.impl.portal.desktop.gtk.serv
     >/usr/share/dbus-1/services/org.freedesktop.impl.portal.desktop.gtk.service
 fi
 
+# fish's settings for new accounts and liveuser: CachyOS's, greeting with Rivet Fetch. The skel
+# file is cachyos-fish-config's, so it can't come from the overlay, which pacstrap installs over.
+install -Dm644 /usr/local/lib/rivet-mixtape/config.fish /etc/skel/.config/fish/config.fish
+if id liveuser >/dev/null 2>&1; then
+  install -Dm644 -o liveuser -g liveuser /usr/local/lib/rivet-mixtape/config.fish /home/liveuser/.config/fish/config.fish
+  chown liveuser:liveuser /home/liveuser/.config/fish
+fi
+
 # Rivet Greeter's package makes its shared folder (greetd runs it as its own
 # user, which cannot read anyone's home); --setup checks it. Then leave
 # liveuser's wallpaper and colors there (Dusk, and the colors in

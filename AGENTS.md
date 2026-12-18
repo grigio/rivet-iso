@@ -12,6 +12,13 @@ app but Rivet Manager, all through the `rivet-desktop` package. Rivet Greeter is
 
 - Apps are installed with pacman from Rivet's signed `[rivet]` repository.
   No AppImages, no Flatpaks, and no Rivet Manager — keep the image minimal.
+- Beside the Rivet desktop, the ISO carries Firefox (the browser in `/etc/xdg/mimeapps.list`
+  and the dock) and a few everyday basics from CachyOS's repositories, under "everyday basics" in
+  `packages.x86_64`: add one only for a gap the Rivet apps and Rivet Shell leave, and add it to
+  `install-target`'s list too, so installed systems get it. fish is the login shell with
+  CachyOS's `cachyos-fish-config`; `usr/local/lib/rivet-mixtape/config.fish` greets with Rivet
+  Fetch in place of fastfetch, put in skel by `customize_airootfs.sh` and `install-target`,
+  because the package owns that skel file.
 - `iso/profile/` is the mkarchiso profile and `packages.x86_64` is the list of
   what ships. Builds run on a copy in a scratch directory: edit the profile,
   not generated files. `iso/out/`, `iso/run/` and `iso/test-results/` are
