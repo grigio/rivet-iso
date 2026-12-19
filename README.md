@@ -67,7 +67,7 @@ curl -LO https://github.com/rivetsoft/rivet-mixtape/releases/download/v0.1.6/riv
 ```
 <!-- /latest-iso -->
 
-It's about 1.7 GB and needs an x86_64 processor with AVX2, because CachyOS builds its packages
+It's about 1.6 GB and needs an x86_64 processor with AVX2, because CachyOS builds its packages
 for x86-64-v3. GitHub shows each file's SHA-256 checksum on the release; compare yours with
 <!-- latest-iso -->`sha256sum rivet-mixtape-2026.12.18-x86_64.iso`<!-- /latest-iso -->.
 
